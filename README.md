@@ -38,9 +38,9 @@ skills/
         └── qa-testing.md
 ```
 
-## Source of truth
+## Source of truth (per skill)
 
-The `linear-issues` skill is a digest of the team's normative process document in Notion, **"Gestión del trabajo en Linear - Ironside (FINAL)"** (IRO-18). On any conflict, the Notion document governs; update this skill when that document's version changes.
+Each skill's `references/` digest is sourced from a specific normative document; check that skill's `SKILL.md` for its source. For `linear-issues`, that source is the team's process document in Notion, **"Gestión del trabajo en Linear - Ironside"** (IRO-18). On any conflict, the Notion document governs; update the skill when that document's version changes.
 
 ## License
 

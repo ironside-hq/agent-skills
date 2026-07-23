@@ -1,6 +1,6 @@
 # Linear work management — normative digest
 
-Source: Notion "Gestión del trabajo en Linear - Ironside (FINAL)" (IRO-18, v1.3, 2026-07-23) and "Propuesta de plantillas para Linear". This digest exists for agents; on conflict, the Notion document governs.
+Source: Notion "Gestión del trabajo en Linear - Ironside" (IRO-18, v1.3, 2026-07-23) and "Propuesta de plantillas para Linear". This digest exists for agents; on conflict, the Notion document governs.
 
 ## Hierarchy
 
