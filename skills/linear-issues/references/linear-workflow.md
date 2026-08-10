@@ -48,15 +48,22 @@ Fixed triangular rotation among the three internal team members: each person rev
 
 **QA ticket creation.** A QA sub-issue is created only on the parent issue — never on its internal sub-issues. Title: `QA <ISSUE-ID> — <short title>` (e.g. `QA IRO-81 — idempotent FSM shipped confirmation`). Its assignee is fixed per the table above and writes their own QA plan from `assets/qa-testing.md` — never the dev who built the parent issue.
 
+**Create the QA sub-issue together with its parent, not later.** It is part of defining the work, so it exists from the start and is visible on the board while the parent is still being built. Creating it at QA time makes validation look like an afterthought and hides it from planning. If a parent issue reaches review without one, create it then and keep going — but the default is at parent creation.
+
 **Code review has no separate ticket.** It is resolved by reassigning the same issue as it moves through states:
 
 | Transition | Assignee |
 |---|---|
 | Backlog/Ready for Start → In Progress | The dev, self-assigned |
 | In Progress → In Review | The triangle's reviewer for that author |
+| Code review PASSES → stays In Review | Back to the ticket owner; the state does NOT change |
 | QA sub-issue | The triangle's QA person for that author — fixed for the whole cycle |
 | Happy path: passes all gates → Ready for Deploy | Back to the original dev; stays assigned through Done |
 | Unhappy path: fails code review or QA | Back to the original dev; the issue returns to Ready for Start |
+
+**Passing code review reassigns but does not advance the state.** The issue stays In Review and goes back to the ticket owner, because what remains is theirs: merging, or waiting on another PR in the chain. Only the merge to staging advances it to QA/Testing. Without this step an approved ticket sits with the reviewer, who has nothing left to do on it, and the board shows the wrong person as responsible.
+
+**Posting the review on GitHub does not move Linear.** The `In Review (auto: PR)` and `QA/Testing (auto: merge to staging)` transitions declared above have been observed NOT firing. Whoever posts the review closes the Linear transition by hand, in the same sitting: reassign on approval, or send it back to Ready for Start on changes-requested. Check the issue's state history before assuming the team is not following the flow — the missing move is usually the reviewer's own.
 
 ## Priority
 
