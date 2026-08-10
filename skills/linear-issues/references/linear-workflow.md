@@ -65,6 +65,10 @@ Fixed triangular rotation among the three internal team members: each person rev
 
 **Posting the review on GitHub does not move Linear.** The `In Review (auto: PR)` and `QA/Testing (auto: merge to staging)` transitions declared above have been observed NOT firing. Whoever posts the review closes the Linear transition by hand, in the same sitting: reassign on approval, or send it back to Ready for Start on changes-requested. Check the issue's state history before assuming the team is not following the flow — the missing move is usually the reviewer's own.
 
+**Do not merge onto a red staging build.** Before merging an approved PR, check that the last build of the target branch succeeded, and record the result on the issue. odoo.sh does NOT report build status back to GitHub — the merge commits carry zero `statuses` and zero `check-runs` — so a green PR page proves nothing and the only source of truth is the odoo.sh dashboard. Merging onto a red branch stacks deliveries on top of a broken one: on 2026-08-07 three merges landed on the same failure, two of them from work that never touched the failing module, and staging went three days without deploying while the board showed the issues in QA/Testing. If the target branch is red, the merge waits until it is green again.
+
+**odoo.sh drops build logs after 24 hours.** When a build fails, capture the traceback the same day. Its generic message (`At least one test failed when loading the modules`) does not distinguish a failing test from a registry that will not load, so the log is the only way to know what actually broke.
+
 ## Priority
 
 Defined **only during refinement** using the Eisenhower matrix; neither the source nor the hierarchy determines urgency. When creating issues, do not assign priority. Tie-break at equal priority: 1) customer experience, 2) internal operations, 3) rest.
