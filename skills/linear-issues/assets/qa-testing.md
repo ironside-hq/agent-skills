@@ -6,6 +6,8 @@ Validación planificada de alcance relevante o de riesgo; puede ser un sub-issue
 
 **Regla del equipo:** no predefinir checklists de casos de prueba al crear el issue. Cada tester decide qué prueba y qué no, para no sesgar el criterio de validación. Este template define alcance, riesgo y entorno; los casos de prueba los completa quien ejecuta la validación.
 
+**Precondición no negociable: mergeado no es desplegado.** Antes de ejecutar un solo caso hay que confirmar que el build del merge terminó en verde y que la versión instalada en el entorno es la esperada. odoo.sh no reporta el estado del build a GitHub, así que un PR mergeado y limpio no prueba nada: el único lugar donde vive ese dato es el panel de odoo.sh. Validar sobre un build fallido produce un falso negativo (el código no está y parece no implementado) o, peor, un falso positivo si quedó instalada una versión anterior.
+
 ```markdown
 ## Alcance de la validación
 - Issue, PR o entrega a validar:
@@ -15,6 +17,7 @@ Validación planificada de alcance relevante o de riesgo; puede ser un sub-issue
 ## Entorno y precondiciones
 - Entorno:
 - Versión o commit:
+- Estado del build (verde/rojo, fecha, y versión verificada como instalada):
 - Datos, usuarios y permisos necesarios:
 
 ## Casos de prueba
