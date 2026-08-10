@@ -33,7 +33,7 @@ Triage → Backlog → Ready for Start → In Progress (auto: branch) → In Rev
 - New issues are created in Triage (entry gate: team leader) or Backlog.
 - No issue moves to In Progress without an estimate and acceptance criteria.
 - No issue moves to Done without meeting its verification criterion.
-- Blocking is not a state: `Bloqueado` label + a comment naming the cause and who is awaited.
+- Blocking is a relation, not a state and not a label: set `blockedBy` on the blocked issue, plus a comment naming the cause and who is awaited. Verified 2026-08-10: the team has no `Bloqueado` state and no `Bloqueado` label, and the API rejects creating the label. A relation is also the right shape — blocking is orthogonal to progress, so the issue keeps its real pipeline state (an issue can be blocked *and* in QA/Testing) and the relation records which issue blocks it.
 - Issues with no code skip In Review/QA/Deploy.
 
 ## Code review and QA assignment
@@ -90,7 +90,7 @@ Real names in Linear (verified 2026-07; they differ from the Notion manual in fo
 
 **Tooling warning:** Linear's MCP (`list_issue_labels`) does NOT return labels grouped — only a flat root list. Never conclude a label doesn't exist because it's missing from that listing: verify with the user or in the UI before creating labels. Creating a label with a near-identical name to an existing grouped one produces silent duplicates.
 
-Meta label `Bloqueado` sits outside the groups. Do not create new labels outside the standard without team agreement (the four groups in the table ARE the approved standard).
+There is no meta label for blocking: use the `blockedBy` relation (see Workflow states). Do not create new labels outside the standard without team agreement (the four groups in the table ARE the approved standard).
 
 ### Applying labels when creating/editing issues
 
@@ -105,6 +105,6 @@ Meta label `Bloqueado` sits outside the groups. Do not create new labels outside
 1. No work without an issue.
 2. A development issue maps to one PR (one per sub-issue when decomposed), linked with `Fixes IRO-N`.
 3. WIP limit: 1 issue per person; 2 only in the light (1-2 pts) + heavy (5-8 pts) combination.
-4. A blocked issue = `Bloqueado` label + comment.
+4. A blocked issue = `blockedBy` relation + comment naming the cause and who is awaited.
 5. An issue stuck in In Progress for more than one cycle without an update: gets decomposed or returns to Backlog.
 6. Content language: neutral, professional Spanish.
